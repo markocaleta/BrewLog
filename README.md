@@ -85,12 +85,3 @@ cd brewlogapp-backend && ./mvnw verify
 Controller slice tests (MockMvc), repository slice tests (`@DataJpaTest`), service unit tests (Mockito), and an
 integration test that runs the Flyway migrations against a real PostgreSQL in Docker (Testcontainers).
 The integration test is skipped when Docker isn't running. CI runs everything on every pull request.
-
-## What I would change at scale
-
-- **Pagination** on list endpoints (currently only the audit log is paged).
-- **Report generation off the request path:** reconciliation runs synchronously inside the brew request; with many
-  users it would move to a queue (e.g. an outbox table + worker).
-- **SSE across instances:** subscribers are kept in memory, so with more than one backend instance events would need
-  a broker (e.g. Redis pub/sub).
-- **Object storage** (S3-compatible) instead of the local upload directory.
